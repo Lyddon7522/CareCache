@@ -5522,10 +5522,11 @@ class $$SupplyRecordsTableTableManager
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (inventoryEventRecordsRefs)
-                    await $_getPrefetchedData<
+                    await $_getPrefetchedDataByColumns<
                       SupplyRecord,
                       $SupplyRecordsTable,
-                      InventoryEventRecord
+                      InventoryEventRecord,
+                      $InventoryEventRecordsTable
                     >(
                       currentTable: table,
                       referencedTable: $$SupplyRecordsTableReferences
@@ -5535,8 +5536,8 @@ class $$SupplyRecordsTableTableManager
                         table,
                         p0,
                       ).inventoryEventRecordsRefs,
-                      referencedItemsForCurrentItem: (item, referencedItems) =>
-                          referencedItems.where((e) => e.supplyId == item.id),
+                      currentColumn: 'id',
+                      referencedColumn: 'supply_id',
                       typedResults: items,
                     ),
                 ];
@@ -6357,10 +6358,11 @@ class $$CareTaskRecordsTableTableManager
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (taskCompletionRecordsRefs)
-                    await $_getPrefetchedData<
+                    await $_getPrefetchedDataByColumns<
                       CareTaskRecord,
                       $CareTaskRecordsTable,
-                      TaskCompletionRecord
+                      TaskCompletionRecord,
+                      $TaskCompletionRecordsTable
                     >(
                       currentTable: table,
                       referencedTable: $$CareTaskRecordsTableReferences
@@ -6370,8 +6372,8 @@ class $$CareTaskRecordsTableTableManager
                         table,
                         p0,
                       ).taskCompletionRecordsRefs,
-                      referencedItemsForCurrentItem: (item, referencedItems) =>
-                          referencedItems.where((e) => e.taskId == item.id),
+                      currentColumn: 'id',
+                      referencedColumn: 'task_id',
                       typedResults: items,
                     ),
                 ];
