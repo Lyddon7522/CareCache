@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_zxing/flutter_zxing.dart';
+import 'package:flutter_zxing/scanner.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/cqrs/mediator.dart';
@@ -32,7 +32,16 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen> {
   bool _started = false;
   bool _handlingCode = false;
   bool _scannerActive = true;
-  bool _scannerFailed = false;
+  final _controller = ScannerController(
+    options: const ReaderOptions(tryInvert: true),
+    scanWindow: const ScanWindow.centered(width: 0.82, aspectRatio: 290 / 190),
+  );
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -103,45 +112,26 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen> {
   }
 
   Widget _scanner(BuildContext context) {
-    return Stack(
-      fit: StackFit.expand,
-      children: <Widget>[
-        if (_scannerFailed)
-          _scannerError(context)
-        else if (_scannerActive)
-          ReaderWidget(
-            onScan: (code) {
-              final value = code.text?.trim();
-              if (code.isValid && value != null && value.isNotEmpty) {
-                unawaited(_handleBarcode(value));
-              }
-            },
-            onControllerCreated: (_, error) {
-              if (error != null && mounted) {
-                setState(() => _scannerFailed = true);
-              }
-            },
-            tryHarder: true,
-            tryInverted: true,
-            cropPercent: 0.82,
-            showScannerOverlay: false,
-            showGallery: false,
-            showToggleCamera: false,
-            actionButtonsAlignment: Alignment.topRight,
-            actionButtonsPadding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
-            actionButtonsBackgroundBorderRadius: BorderRadius.circular(14),
-            flashOnIcon: const Icon(Icons.flashlight_on_rounded),
-            flashOffIcon: const Icon(Icons.flashlight_off_rounded),
-            loading: const ColoredBox(color: Colors.black),
-          )
-        else
-          const ColoredBox(color: Colors.black),
-        if (!_scannerFailed) ...<Widget>[
-          IgnorePointer(
-            child: Center(
-              child: Container(
-                width: 290,
-                height: 190,
+    if (!_scannerActive) {
+      return const ColoredBox(color: Colors.black);
+    }
+    return BarcodeScanner(
+      controller: _controller,
+      onDetect: (capture) {
+        final code = capture.barcode;
+        final value = code.text.trim();
+        if (code.isValid && value.isNotEmpty) {
+          unawaited(_handleBarcode(value));
+        }
+      },
+      errorBuilder: (context, error) => _scannerError(context),
+      placeholderBuilder: (context) => const ColoredBox(color: Colors.black),
+      overlayBuilder: (context, layout) => Stack(
+        children: <Widget>[
+          Positioned.fromRect(
+            rect: layout.scanWindow,
+            child: IgnorePointer(
+              child: DecoratedBox(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(24),
                   border: Border.all(color: Colors.white, width: 3),
@@ -149,6 +139,7 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen> {
               ),
             ),
           ),
+          Positioned(top: 16, right: 24, child: TorchButton(layout.controller)),
           Positioned(
             left: 24,
             right: 24,
@@ -171,7 +162,7 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen> {
             ),
           ),
         ],
-      ],
+      ),
     );
   }
 
@@ -209,7 +200,8 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen> {
     }
     setState(() {
       _handlingCode = true;
-      _scannerActive = false;
+      // Keep the error view mounted so a manual lookup never reopens a denied camera.
+      _scannerActive = _controller.value.error != null;
     });
     if (widget.returnBarcodeOnly) {
       context.pop(value);
@@ -351,18 +343,12 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen> {
   }
 
   Future<void> _enterManually() async {
-    final shouldResumeScanner = _started && !_scannerFailed;
-    if (shouldResumeScanner) {
-      setState(() => _scannerActive = false);
-    }
     final value = await showDialog<String>(
       context: context,
       builder: (context) => const _ManualBarcodeDialog(),
     );
     if (value != null && value.isNotEmpty && mounted) {
       await _handleBarcode(value);
-    } else if (shouldResumeScanner && mounted) {
-      setState(() => _scannerActive = true);
     }
   }
 }
