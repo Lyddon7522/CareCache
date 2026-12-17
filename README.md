@@ -38,7 +38,7 @@ docs/                 Product, architecture, privacy, backup, and brand decision
 
 ## Local development
 
-Requirements: Flutter 3.44.8, Dart 3.12.2, Xcode with iOS 15.5 support, Android SDK, Node.js 22,
+Requirements: Flutter 3.47.0, Dart 3.13.0, Xcode with iOS 15.5 support, Android SDK, Node.js 22,
 and npm.
 
 ```sh
