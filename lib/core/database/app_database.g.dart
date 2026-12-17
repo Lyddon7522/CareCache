@@ -4343,62 +4343,60 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   ]);
 }
 
-typedef $$DeviceRecordsTableCreateCompanionBuilder =
-    DeviceRecordsCompanion Function({
-      required String id,
-      required String name,
-      required String category,
-      Value<String?> manufacturer,
-      Value<String?> modelNumber,
-      Value<String?> serialNumber,
-      Value<DateTime?> installedAt,
-      Value<DateTime?> warrantyExpiresAt,
-      Value<String?> supplier,
-      Value<String?> manualUrl,
-      Value<String?> storageLocation,
-      Value<String?> prescriptionMode,
-      Value<double?> pressureMin,
-      Value<double?> pressureMax,
-      Value<String?> pressureUnit,
-      Value<String?> humidifierSetting,
-      Value<int?> rampMinutes,
-      Value<String?> prescribedBy,
-      Value<DateTime?> prescribedAt,
-      Value<String?> prescriptionNotes,
-      Value<String?> notes,
-      required DateTime createdAt,
-      required DateTime updatedAt,
-      Value<DateTime?> archivedAt,
-      Value<int> rowid,
-    });
-typedef $$DeviceRecordsTableUpdateCompanionBuilder =
-    DeviceRecordsCompanion Function({
-      Value<String> id,
-      Value<String> name,
-      Value<String> category,
-      Value<String?> manufacturer,
-      Value<String?> modelNumber,
-      Value<String?> serialNumber,
-      Value<DateTime?> installedAt,
-      Value<DateTime?> warrantyExpiresAt,
-      Value<String?> supplier,
-      Value<String?> manualUrl,
-      Value<String?> storageLocation,
-      Value<String?> prescriptionMode,
-      Value<double?> pressureMin,
-      Value<double?> pressureMax,
-      Value<String?> pressureUnit,
-      Value<String?> humidifierSetting,
-      Value<int?> rampMinutes,
-      Value<String?> prescribedBy,
-      Value<DateTime?> prescribedAt,
-      Value<String?> prescriptionNotes,
-      Value<String?> notes,
-      Value<DateTime> createdAt,
-      Value<DateTime> updatedAt,
-      Value<DateTime?> archivedAt,
-      Value<int> rowid,
-    });
+typedef $$DeviceRecordsTableCreateCompanionBuilder = DeviceRecordsCompanion Function({
+  required String id,
+  required String name,
+  required String category,
+  Value<String?> manufacturer,
+  Value<String?> modelNumber,
+  Value<String?> serialNumber,
+  Value<DateTime?> installedAt,
+  Value<DateTime?> warrantyExpiresAt,
+  Value<String?> supplier,
+  Value<String?> manualUrl,
+  Value<String?> storageLocation,
+  Value<String?> prescriptionMode,
+  Value<double?> pressureMin,
+  Value<double?> pressureMax,
+  Value<String?> pressureUnit,
+  Value<String?> humidifierSetting,
+  Value<int?> rampMinutes,
+  Value<String?> prescribedBy,
+  Value<DateTime?> prescribedAt,
+  Value<String?> prescriptionNotes,
+  Value<String?> notes,
+  required DateTime createdAt,
+  required DateTime updatedAt,
+  Value<DateTime?> archivedAt,
+  Value<int> rowid,
+});
+typedef $$DeviceRecordsTableUpdateCompanionBuilder = DeviceRecordsCompanion Function({
+  Value<String> id,
+  Value<String> name,
+  Value<String> category,
+  Value<String?> manufacturer,
+  Value<String?> modelNumber,
+  Value<String?> serialNumber,
+  Value<DateTime?> installedAt,
+  Value<DateTime?> warrantyExpiresAt,
+  Value<String?> supplier,
+  Value<String?> manualUrl,
+  Value<String?> storageLocation,
+  Value<String?> prescriptionMode,
+  Value<double?> pressureMin,
+  Value<double?> pressureMax,
+  Value<String?> pressureUnit,
+  Value<String?> humidifierSetting,
+  Value<int?> rampMinutes,
+  Value<String?> prescribedBy,
+  Value<DateTime?> prescribedAt,
+  Value<String?> prescriptionNotes,
+  Value<String?> notes,
+  Value<DateTime> createdAt,
+  Value<DateTime> updatedAt,
+  Value<DateTime?> archivedAt,
+  Value<int> rowid,
+});
 
 class $$DeviceRecordsTableFilterComposer extends Composer<_$AppDatabase, $DeviceRecordsTable> {
   $$DeviceRecordsTableFilterComposer({
@@ -4937,56 +4935,54 @@ typedef $$DeviceRecordsTableProcessedTableManager =
       DeviceRecord,
       PrefetchHooks Function()
     >;
-typedef $$SupplyRecordsTableCreateCompanionBuilder =
-    SupplyRecordsCompanion Function({
-      required String id,
-      Value<String?> deviceId,
-      required String name,
-      required String category,
-      Value<String?> brand,
-      Value<String?> modelNumber,
-      Value<String?> barcode,
-      Value<String?> lotNumber,
-      Value<DateTime?> expirationDate,
-      Value<String> unitLabel,
-      Value<int> quantityOnHand,
-      Value<int> reorderPoint,
-      Value<int?> replacementCadenceDays,
-      Value<DateTime?> lastReplacedAt,
-      Value<DateTime?> nextReplacementAt,
-      Value<String?> storageLocation,
-      Value<String?> notes,
-      Value<String?> imagePath,
-      required DateTime createdAt,
-      required DateTime updatedAt,
-      Value<DateTime?> archivedAt,
-      Value<int> rowid,
-    });
-typedef $$SupplyRecordsTableUpdateCompanionBuilder =
-    SupplyRecordsCompanion Function({
-      Value<String> id,
-      Value<String?> deviceId,
-      Value<String> name,
-      Value<String> category,
-      Value<String?> brand,
-      Value<String?> modelNumber,
-      Value<String?> barcode,
-      Value<String?> lotNumber,
-      Value<DateTime?> expirationDate,
-      Value<String> unitLabel,
-      Value<int> quantityOnHand,
-      Value<int> reorderPoint,
-      Value<int?> replacementCadenceDays,
-      Value<DateTime?> lastReplacedAt,
-      Value<DateTime?> nextReplacementAt,
-      Value<String?> storageLocation,
-      Value<String?> notes,
-      Value<String?> imagePath,
-      Value<DateTime> createdAt,
-      Value<DateTime> updatedAt,
-      Value<DateTime?> archivedAt,
-      Value<int> rowid,
-    });
+typedef $$SupplyRecordsTableCreateCompanionBuilder = SupplyRecordsCompanion Function({
+  required String id,
+  Value<String?> deviceId,
+  required String name,
+  required String category,
+  Value<String?> brand,
+  Value<String?> modelNumber,
+  Value<String?> barcode,
+  Value<String?> lotNumber,
+  Value<DateTime?> expirationDate,
+  Value<String> unitLabel,
+  Value<int> quantityOnHand,
+  Value<int> reorderPoint,
+  Value<int?> replacementCadenceDays,
+  Value<DateTime?> lastReplacedAt,
+  Value<DateTime?> nextReplacementAt,
+  Value<String?> storageLocation,
+  Value<String?> notes,
+  Value<String?> imagePath,
+  required DateTime createdAt,
+  required DateTime updatedAt,
+  Value<DateTime?> archivedAt,
+  Value<int> rowid,
+});
+typedef $$SupplyRecordsTableUpdateCompanionBuilder = SupplyRecordsCompanion Function({
+  Value<String> id,
+  Value<String?> deviceId,
+  Value<String> name,
+  Value<String> category,
+  Value<String?> brand,
+  Value<String?> modelNumber,
+  Value<String?> barcode,
+  Value<String?> lotNumber,
+  Value<DateTime?> expirationDate,
+  Value<String> unitLabel,
+  Value<int> quantityOnHand,
+  Value<int> reorderPoint,
+  Value<int?> replacementCadenceDays,
+  Value<DateTime?> lastReplacedAt,
+  Value<DateTime?> nextReplacementAt,
+  Value<String?> storageLocation,
+  Value<String?> notes,
+  Value<String?> imagePath,
+  Value<DateTime> createdAt,
+  Value<DateTime> updatedAt,
+  Value<DateTime?> archivedAt,
+  Value<int> rowid,
+});
 
 final class $$SupplyRecordsTableReferences
     extends BaseReferences<_$AppDatabase, $SupplyRecordsTable, SupplyRecord> {
@@ -5522,10 +5518,11 @@ class $$SupplyRecordsTableTableManager
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (inventoryEventRecordsRefs)
-                    await $_getPrefetchedData<
+                    await $_getPrefetchedDataByColumns<
                       SupplyRecord,
                       $SupplyRecordsTable,
-                      InventoryEventRecord
+                      InventoryEventRecord,
+                      $InventoryEventRecordsTable
                     >(
                       currentTable: table,
                       referencedTable: $$SupplyRecordsTableReferences
@@ -5535,8 +5532,8 @@ class $$SupplyRecordsTableTableManager
                         table,
                         p0,
                       ).inventoryEventRecordsRefs,
-                      referencedItemsForCurrentItem: (item, referencedItems) =>
-                          referencedItems.where((e) => e.supplyId == item.id),
+                      currentColumn: 'id',
+                      referencedColumn: 'supply_id',
                       typedResults: items,
                     ),
                 ];
@@ -5870,17 +5867,14 @@ class $$InventoryEventRecordsTableTableManager
                     >
                   >(state) {
                     if (supplyId) {
-                      state =
-                          state.withJoin(
-                                currentTable: table,
-                                currentColumn: table.supplyId,
-                                referencedTable: $$InventoryEventRecordsTableReferences
-                                    ._supplyIdTable(db),
-                                referencedColumn: $$InventoryEventRecordsTableReferences
-                                    ._supplyIdTable(db)
-                                    .id,
-                              )
-                              as T;
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.supplyId,
+                        referencedTable: $$InventoryEventRecordsTableReferences._supplyIdTable(db),
+                        referencedColumn: $$InventoryEventRecordsTableReferences
+                            ._supplyIdTable(db)
+                            .id,
+                      ) as T;
                     }
 
                     return state;
@@ -5908,42 +5902,40 @@ typedef $$InventoryEventRecordsTableProcessedTableManager =
       InventoryEventRecord,
       PrefetchHooks Function({bool supplyId})
     >;
-typedef $$CareTaskRecordsTableCreateCompanionBuilder =
-    CareTaskRecordsCompanion Function({
-      required String id,
-      Value<String?> deviceId,
-      Value<String?> supplyId,
-      required String title,
-      required String kind,
-      required int cadenceDays,
-      required DateTime nextDueAt,
-      Value<DateTime?> lastCompletedAt,
-      Value<bool> remindersEnabled,
-      Value<int> reminderMinutesAfterMidnight,
-      Value<String?> notes,
-      required DateTime createdAt,
-      required DateTime updatedAt,
-      Value<DateTime?> archivedAt,
-      Value<int> rowid,
-    });
-typedef $$CareTaskRecordsTableUpdateCompanionBuilder =
-    CareTaskRecordsCompanion Function({
-      Value<String> id,
-      Value<String?> deviceId,
-      Value<String?> supplyId,
-      Value<String> title,
-      Value<String> kind,
-      Value<int> cadenceDays,
-      Value<DateTime> nextDueAt,
-      Value<DateTime?> lastCompletedAt,
-      Value<bool> remindersEnabled,
-      Value<int> reminderMinutesAfterMidnight,
-      Value<String?> notes,
-      Value<DateTime> createdAt,
-      Value<DateTime> updatedAt,
-      Value<DateTime?> archivedAt,
-      Value<int> rowid,
-    });
+typedef $$CareTaskRecordsTableCreateCompanionBuilder = CareTaskRecordsCompanion Function({
+  required String id,
+  Value<String?> deviceId,
+  Value<String?> supplyId,
+  required String title,
+  required String kind,
+  required int cadenceDays,
+  required DateTime nextDueAt,
+  Value<DateTime?> lastCompletedAt,
+  Value<bool> remindersEnabled,
+  Value<int> reminderMinutesAfterMidnight,
+  Value<String?> notes,
+  required DateTime createdAt,
+  required DateTime updatedAt,
+  Value<DateTime?> archivedAt,
+  Value<int> rowid,
+});
+typedef $$CareTaskRecordsTableUpdateCompanionBuilder = CareTaskRecordsCompanion Function({
+  Value<String> id,
+  Value<String?> deviceId,
+  Value<String?> supplyId,
+  Value<String> title,
+  Value<String> kind,
+  Value<int> cadenceDays,
+  Value<DateTime> nextDueAt,
+  Value<DateTime?> lastCompletedAt,
+  Value<bool> remindersEnabled,
+  Value<int> reminderMinutesAfterMidnight,
+  Value<String?> notes,
+  Value<DateTime> createdAt,
+  Value<DateTime> updatedAt,
+  Value<DateTime?> archivedAt,
+  Value<int> rowid,
+});
 
 final class $$CareTaskRecordsTableReferences
     extends BaseReferences<_$AppDatabase, $CareTaskRecordsTable, CareTaskRecord> {
@@ -6357,10 +6349,11 @@ class $$CareTaskRecordsTableTableManager
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (taskCompletionRecordsRefs)
-                    await $_getPrefetchedData<
+                    await $_getPrefetchedDataByColumns<
                       CareTaskRecord,
                       $CareTaskRecordsTable,
-                      TaskCompletionRecord
+                      TaskCompletionRecord,
+                      $TaskCompletionRecordsTable
                     >(
                       currentTable: table,
                       referencedTable: $$CareTaskRecordsTableReferences
@@ -6370,8 +6363,8 @@ class $$CareTaskRecordsTableTableManager
                         table,
                         p0,
                       ).taskCompletionRecordsRefs,
-                      referencedItemsForCurrentItem: (item, referencedItems) =>
-                          referencedItems.where((e) => e.taskId == item.id),
+                      currentColumn: 'id',
+                      referencedColumn: 'task_id',
                       typedResults: items,
                     ),
                 ];
@@ -6667,17 +6660,14 @@ class $$TaskCompletionRecordsTableTableManager
                     >
                   >(state) {
                     if (taskId) {
-                      state =
-                          state.withJoin(
-                                currentTable: table,
-                                currentColumn: table.taskId,
-                                referencedTable: $$TaskCompletionRecordsTableReferences
-                                    ._taskIdTable(db),
-                                referencedColumn: $$TaskCompletionRecordsTableReferences
-                                    ._taskIdTable(db)
-                                    .id,
-                              )
-                              as T;
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.taskId,
+                        referencedTable: $$TaskCompletionRecordsTableReferences._taskIdTable(db),
+                        referencedColumn: $$TaskCompletionRecordsTableReferences
+                            ._taskIdTable(db)
+                            .id,
+                      ) as T;
                     }
 
                     return state;
@@ -6705,20 +6695,18 @@ typedef $$TaskCompletionRecordsTableProcessedTableManager =
       TaskCompletionRecord,
       PrefetchHooks Function({bool taskId})
     >;
-typedef $$PreferenceRecordsTableCreateCompanionBuilder =
-    PreferenceRecordsCompanion Function({
-      required String key,
-      required String value,
-      required DateTime updatedAt,
-      Value<int> rowid,
-    });
-typedef $$PreferenceRecordsTableUpdateCompanionBuilder =
-    PreferenceRecordsCompanion Function({
-      Value<String> key,
-      Value<String> value,
-      Value<DateTime> updatedAt,
-      Value<int> rowid,
-    });
+typedef $$PreferenceRecordsTableCreateCompanionBuilder = PreferenceRecordsCompanion Function({
+  required String key,
+  required String value,
+  required DateTime updatedAt,
+  Value<int> rowid,
+});
+typedef $$PreferenceRecordsTableUpdateCompanionBuilder = PreferenceRecordsCompanion Function({
+  Value<String> key,
+  Value<String> value,
+  Value<DateTime> updatedAt,
+  Value<int> rowid,
+});
 
 class $$PreferenceRecordsTableFilterComposer
     extends Composer<_$AppDatabase, $PreferenceRecordsTable> {
